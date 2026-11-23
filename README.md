@@ -9,7 +9,7 @@ pasar un enlace y probarla.
 
 **Versión web:** https://mober-beta.vercel.app
 
-**Repositorio:** https://github.com/davidsnhz/mober
+**Repositorio:** https://github.com/davidsnhz/Mober
 
 ## Capturas
 
