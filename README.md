@@ -1,14 +1,11 @@
 # Mober
 
-**Lo que te deben, recordado.**
+App para iOS y Android para apuntar quién te debe dinero, cuánto y por qué. Luego te lo
+recuerda sola con notificaciones. El nombre viene de _money_ + _remember_.
 
-Mober es una app para iOS y Android que sirve para apuntar quién te debe dinero, cuánto y por
-qué, y que te lo recuerda sola con notificaciones. Apuntar una deuda cuesta menos de cinco
-segundos: cantidad, nombre y, si quieres, el concepto. A partir de ahí, Mober se acuerda por ti.
-
-- Sin cuentas, sin registro y sin servidor: los datos se quedan en tu dispositivo.
-- Una sola tarea: registrar lo que te deben y no olvidarlo.
-- También funciona como web, para probarla desde el móvil con un enlace.
+Apuntar una deuda son unos segundos: cantidad, nombre y, si quieres, el concepto. No hay
+cuentas ni servidor, todo se queda en el móvil. También la he sacado como web para poder
+pasar un enlace y probarla.
 
 **Versión web:** https://mober-beta.vercel.app
 
@@ -26,31 +23,25 @@ segundos: cantidad, nombre y, si quieres, el concepto. A partir de ahí, Mober s
 
 ## Qué hace
 
-- **Inicio · Me deben.** El total en grande y una fila por persona, las deudas más antiguas
-  primero. Etiqueta "+30 días" para las que llevan más de un mes.
-- **Nueva deuda.** Teclado numérico propio y autocompletado de nombres, sin distinguir mayúsculas
-  ni acentos, para que "Pedro" y "pedro" no sean dos personas.
-- **Detalle de persona.** Desliza una deuda a la derecha para marcarla como pagada, con
-  "Deshacer" durante 5 segundos. Historial de lo ya cobrado.
-- **Recordar por WhatsApp.** Abre el chat con el mensaje ya escrito en el tono que elijas
-  (Amable, Directo, Con humor o tu propia plantilla). Nunca se envía solo: siempre lo revisas tú.
-- **Notificaciones locales.** Resumen periódico y avisos a los 7 y 30 días, como máximo uno al
-  día, con los botones "Pagado" y "Recordar a…". Se programan en el propio móvil.
-- **Ajustes.** Frecuencia y hora de los avisos, ocultar cantidades, tema claro u oscuro y
-  exportar una copia en JSON.
+- En el inicio sale el total y una fila por persona, con las deudas más viejas arriba. Las que
+  pasan de un mes llevan la etiqueta "+30 días".
+- Para apuntar una deuda hay un teclado numérico propio y los nombres se autocompletan sin
+  mirar mayúsculas ni tildes, así "Pedro" y "pedro" son la misma persona.
+- En el detalle de cada persona deslizas a la derecha para marcar como pagada (con 5 segundos
+  para deshacer) y ves el historial de lo que ya te han devuelto.
+- Recordar por WhatsApp: abre el chat con el mensaje escrito en el tono que elijas (amable,
+  directo, con humor o una plantilla tuya). No se manda solo, siempre lo revisas antes.
+- Notificaciones locales: un resumen cada cierto tiempo y avisos a los 7 y 30 días, nunca más
+  de una al día. Traen botones de "Pagado" y "Recordar a...".
+- En ajustes eliges cada cuánto y a qué hora avisa, puedes ocultar las cantidades, cambiar el
+  tema y exportar una copia en JSON.
 
-## Tecnología
+## Con qué está hecha
 
-| Capa           | Elección                                                    |
-| -------------- | ----------------------------------------------------------- |
-| Framework      | React Native + Expo SDK 58 + TypeScript estricto            |
-| Navegación     | Expo Router                                                 |
-| Datos          | expo-sqlite detrás de un repositorio con interfaz única     |
-| Estado         | Zustand                                                     |
-| Notificaciones | expo-notifications (locales, con botones de acción)         |
-| Gestos         | react-native-gesture-handler + react-native-reanimated      |
-| Web            | react-native-web, exportada como SPA y desplegada en Vercel |
-| Calidad        | Jest, ESLint y Prettier                                     |
+React Native con Expo (SDK 58) y TypeScript. Expo Router para la navegación, Zustand para el
+estado y expo-sqlite para guardar los datos, detrás de un repositorio para poder cambiarlo. Las
+notificaciones son de expo-notifications y los gestos de gesture-handler + reanimated. La web
+es react-native-web exportada como SPA en Vercel. Tests con Jest, y ESLint + Prettier.
 
 ### Estructura
 
@@ -66,12 +57,12 @@ src/
   lib/         Utilidades puras: dinero, fechas, texto, teléfono
 ```
 
-Las cantidades se guardan siempre como **céntimos enteros** (`amount_cents INTEGER`) y solo se
-convierten a texto al mostrarlas, con `Intl` en `es-ES`: `147,50 €`.
+El dinero se guarda en céntimos (`amount_cents INTEGER`) para no tener problemas con los
+decimales, y solo se formatea al enseñarlo (`Intl`, `es-ES`).
 
 ## Ejecutarla en local
 
-Necesitas [Node.js](https://nodejs.org) 20 o superior.
+Hace falta Node 20 o más.
 
 ```bash
 npm install
@@ -198,5 +189,5 @@ diferencia. La elección se recuerda para que los datos no cambien de sitio entr
   de ruta.
 - [Pantallas de diseño](docs/diseno/): las ocho pantallas de referencia.
 
-Fuera de alcance por ahora: widget, pagos parciales, dividir gastos, fecha prometida, Face ID,
-cuentas o nube y la pestaña "Yo debo".
+Cosas que de momento no voy a meter: widget, pagos parciales, dividir gastos, fecha prometida,
+Face ID, cuentas/nube y la pestaña "Yo debo".

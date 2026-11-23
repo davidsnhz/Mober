@@ -45,7 +45,7 @@ function logError(context: string) {
   return (error: unknown) => console.warn(`Notificaciones: ${context}`, error);
 }
 
-// ── Permisos ────────────────────────────────────────────────────────────────
+// Permisos
 
 function isGranted(status: Notifications.NotificationPermissionsStatus): boolean {
   return status.granted || status.ios?.status === Notifications.IosAuthorizationStatus.PROVISIONAL;
@@ -117,7 +117,7 @@ export function useNotificationPermission(): PermissionState {
   return state;
 }
 
-// ── Programación ────────────────────────────────────────────────────────────
+// Programación
 
 /** Los identificadores de categoría no admiten ":" ni "-". */
 function categoryId(personId: string): string {
@@ -225,7 +225,7 @@ export function startNotificationSync(): () => void {
   };
 }
 
-// ── Respuestas: tocar la notificación y sus botones ─────────────────────────
+// Respuestas: tocar la notificación y sus botones
 
 function readData(raw: unknown): NotificationData {
   const record = (raw ?? {}) as Record<string, unknown>;
