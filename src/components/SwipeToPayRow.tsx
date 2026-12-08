@@ -17,9 +17,9 @@ import { AppText } from './AppText';
 import { CheckIcon } from './icons';
 import { Touchable } from './Touchable';
 
-/** Ancho de la zona verde "Pagado" que se descubre al deslizar. */
+/** Ancho de la zona verde "Cobrado" que se descubre al deslizar. */
 const REVEAL_WIDTH = 96;
-/** Distancia a partir de la cual soltar marca la deuda como pagada. */
+/** Distancia a partir de la cual soltar marca la deuda como cobrada. */
 const COMMIT_DISTANCE = 96;
 const ROW_HEIGHT = 64;
 /** Tras un deslizamiento, las pulsaciones se ignoran durante este tiempo. */
@@ -35,7 +35,7 @@ interface SwipeToPayRowProps {
 }
 
 /**
- * Fila que se desliza hacia la derecha y descubre un fondo verde "Pagado". Toda la animación
+ * Fila que se desliza hacia la derecha y descubre un fondo verde "Cobrado". Toda la animación
  * corre en el hilo de interfaz; solo se vuelve a JavaScript al confirmar el gesto.
  */
 export function SwipeToPayRow({
@@ -145,7 +145,7 @@ export function SwipeToPayRow({
       >
         <CheckIcon size={18} color={colors.onAccent} />
         <AppText size={14} weight="semibold" color={colors.onAccent}>
-          Pagado
+          Cobrado
         </AppText>
       </Animated.View>
       <GestureDetector gesture={pan}>
@@ -170,8 +170,8 @@ export function SwipeToPayRow({
             pressedScale={1}
             pressedOpacity={0.6}
             accessibilityLabel={accessibilityLabel}
-            accessibilityHint="Toca para editar. Desliza a la derecha para marcar como pagado"
-            accessibilityActions={[{ name: 'pagar', label: 'Marcar como pagado' }]}
+            accessibilityHint="Toca para editar. Desliza a la derecha para marcar como cobrado"
+            accessibilityActions={[{ name: 'pagar', label: 'Marcar como cobrado' }]}
             onAccessibilityAction={(event) => {
               if (event.nativeEvent.actionName === 'pagar') onPaid();
             }}

@@ -63,7 +63,7 @@ export function HistoryScreen() {
 
       {paid.length === 0 ? (
         <AppText size={15} secondary align="center" style={{ marginTop: 48, lineHeight: 22 }}>
-          Aquí aparecerán las deudas que marques como pagadas.
+          Aquí aparecerán las deudas que marques como cobradas.
         </AppText>
       ) : (
         <View style={{ gap: 8 }}>

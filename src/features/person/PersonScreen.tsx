@@ -87,7 +87,7 @@ export function PersonScreen({ personId }: { personId: string }) {
     if (ids.length === 0) return;
     pay(
       ids,
-      ids.length === 1 ? 'Marcada como pagada' : `${ids.length} deudas marcadas como pagadas`,
+      ids.length === 1 ? 'Marcada como cobrada' : `${ids.length} deudas marcadas como cobradas`,
     );
   };
 
@@ -160,7 +160,7 @@ export function PersonScreen({ personId }: { personId: string }) {
   const summary = oldest
     ? `${plural(pending.length, 'deuda', 'deudas')} · desde el ${formatShortDate(oldest.createdAt, now)}`
     : paid.length > 0
-      ? `Todo cobrado · ${plural(paid.length, 'deuda pagada', 'deudas pagadas')}`
+      ? `Todo cobrado · ${plural(paid.length, 'deuda', 'deudas')}`
       : 'Sin deudas';
 
   const menuOptions: SheetOption[] = [
@@ -242,7 +242,7 @@ export function PersonScreen({ personId }: { personId: string }) {
               onPress={remind}
               accessibilityHint="Abre WhatsApp con el mensaje escrito, sin enviarlo"
             />
-            <Button label="Marcar todo como pagado" variant="outline" onPress={payAll} />
+            <Button label="Marcar todo como cobrado" variant="outline" onPress={payAll} />
           </Animated.View>
         ) : null}
 
@@ -269,14 +269,14 @@ export function PersonScreen({ personId }: { personId: string }) {
                   debt={debt}
                   now={now}
                   isLast={index === pending.length - 1}
-                  onPaid={() => pay([debt.id], 'Marcada como pagada')}
+                  onPaid={() => pay([debt.id], 'Marcada como cobrada')}
                   onPress={() => debtActions.open(debt.id)}
                 />
               ))}
             </View>
             <View style={{ gap: 2 }}>
               <AppText size={12} secondary align="center">
-                Desliza a la derecha para marcar como pagado
+                Desliza a la derecha para marcar como cobrado
               </AppText>
               <AppText size={12} secondary align="center">
                 Toca una deuda para editarla o borrarla
@@ -293,7 +293,7 @@ export function PersonScreen({ personId }: { personId: string }) {
               accessibilityRole="header"
               style={{ paddingLeft: 4 }}
             >
-              Pagado
+              Cobrado
             </AppText>
             <View
               style={{
@@ -357,7 +357,7 @@ export function PersonScreen({ personId }: { personId: string }) {
       <ConfirmSheet
         visible={sheet === 'delete'}
         title={`¿Borrar a ${person.name}?`}
-        message="Se borrarán también todas sus deudas, pendientes y pagadas. No se puede deshacer."
+        message="Se borrarán también todas sus deudas, pendientes y cobradas. No se puede deshacer."
         confirmLabel="Borrar persona"
         destructive
         onConfirm={remove}

@@ -4,7 +4,7 @@ import * as TaskManager from 'expo-task-manager';
 import { ACTION_PAID, handlePaidAction } from './notifications';
 
 /**
- * Tarea en segundo plano para el botón "Pagado": en Android se ejecuta aunque la app esté
+ * Tarea en segundo plano para el botón "Cobrado": en Android se ejecuta aunque la app esté
  * cerrada, sin abrirla. Debe definirse al cargar el bundle, por eso se importa desde el punto de
  * entrada (`index.ts`). En iOS el mismo botón llega por el listener de respuestas.
  */

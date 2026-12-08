@@ -70,17 +70,17 @@ interface PaidDebtRowProps {
   debt: Debt;
   now: number;
   isLast: boolean;
-  /** Texto bajo el concepto; por defecto "Pagado el 12 oct". */
+  /** Texto bajo el concepto; por defecto "Cobrado el 12 oct". */
   detail?: string;
   onPress: () => void;
 }
 
-/** Deuda cobrada: check verde, texto en gris y la cantidad tachada. */
+/** Deuda cobrada: check verde, texto en gris y la cantidad en gris, sin tachar: cobrar es algo bueno. */
 export function PaidDebtRow({ debt, now, isLast, detail, onPress }: PaidDebtRowProps) {
   const { colors } = useTheme();
   const concept = debt.concept ?? NO_CONCEPT;
   const amount = formatMoney(debt.amountCents);
-  const paidOn = `Pagado el ${formatShortDate(debt.paidAt ?? debt.createdAt, now)}`;
+  const paidOn = `Cobrado el ${formatShortDate(debt.paidAt ?? debt.createdAt, now)}`;
   const subtitle = detail ? `${detail} · ${paidOn}` : paidOn;
 
   return (
@@ -127,13 +127,7 @@ export function PaidDebtRow({ debt, now, isLast, detail, onPress }: PaidDebtRowP
             </AppText>
           </View>
         </View>
-        <AppText
-          size={16}
-          weight="semibold"
-          secondary
-          tabular
-          style={{ textDecorationLine: 'line-through' }}
-        >
+        <AppText size={16} weight="semibold" secondary tabular>
           {amount}
         </AppText>
       </Touchable>

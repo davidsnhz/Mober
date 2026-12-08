@@ -27,12 +27,12 @@ pasar un enlace y probarla.
   pasan de un mes llevan la etiqueta "+30 días".
 - Para apuntar una deuda hay un teclado numérico propio y los nombres se autocompletan sin
   mirar mayúsculas ni tildes, así "Pedro" y "pedro" son la misma persona.
-- En el detalle de cada persona deslizas a la derecha para marcar como pagada (con 5 segundos
+- En el detalle de cada persona deslizas a la derecha para marcar como cobrada (con 5 segundos
   para deshacer) y ves el historial de lo que ya te han devuelto.
 - Recordar por WhatsApp: abre el chat con el mensaje escrito en el tono que elijas (amable,
   directo, con humor o una plantilla tuya). No se manda solo, siempre lo revisas antes.
 - Notificaciones locales: un resumen cada cierto tiempo y avisos a los 7 y 30 días, nunca más
-  de una al día. Traen botones de "Pagado" y "Recordar a...".
+  de una al día. Traen botones de "Cobrado" y "Recordar a...".
 - En ajustes eliges cada cuánto y a qué hora avisa, puedes ocultar las cantidades, cambiar el
   tema y exportar una copia en JSON.
 

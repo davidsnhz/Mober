@@ -39,7 +39,7 @@ export interface PlannedNotification {
   personId: string | null;
   /** Nombre de pila para el botón "Recordar a {nombre}"; null si no lleva botones. */
   actionName: string | null;
-  /** Deudas que marca el botón "Pagado"; vacío si no lleva botones. */
+  /** Deudas que marca el botón "Cobrado"; vacío si no lleva botones. */
   debtIds: string[];
 }
 

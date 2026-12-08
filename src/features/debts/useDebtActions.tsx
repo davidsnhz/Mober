@@ -51,12 +51,12 @@ export function useDebtActions({ linkToPerson = false }: DebtActionsOptions = {}
     if (debt.paidAt === null) {
       options.push({
         key: 'paid',
-        label: 'Marcar como pagada',
+        label: 'Marcar como cobrada',
         onPress: () => {
           hapticSuccess();
           void markPaid([id]);
           showToast({
-            message: 'Marcada como pagada',
+            message: 'Marcada como cobrada',
             actionLabel: 'Deshacer',
             onAction: () => void markPending([id]),
           });
@@ -66,7 +66,7 @@ export function useDebtActions({ linkToPerson = false }: DebtActionsOptions = {}
       options.push({
         key: 'pending',
         label: 'Volver a pendiente',
-        detail: 'Si la marcaste como pagada por error',
+        detail: 'Si la marcaste como cobrada por error',
         onPress: () => {
           void markPending([id]);
           showToast({ message: 'La deuda vuelve a estar pendiente' });

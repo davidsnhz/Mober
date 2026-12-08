@@ -139,7 +139,7 @@ async function applyPlan(plan: readonly PlannedNotification[]): Promise<void> {
     await Notifications.setNotificationCategoryAsync(identifier, [
       {
         identifier: ACTION_PAID,
-        buttonTitle: 'Pagado',
+        buttonTitle: 'Cobrado',
         options: { opensAppToForeground: false },
       },
       {
@@ -248,7 +248,7 @@ function responseKey(response: Notifications.NotificationResponse): string {
   return `${request.identifier}:${response.actionIdentifier}:${date}`;
 }
 
-/** Botón "Pagado": marca las deudas sin abrir la app y reprograma los avisos. */
+/** Botón "Cobrado": marca las deudas sin abrir la app y reprograma los avisos. */
 export async function handlePaidAction(
   response: Notifications.NotificationResponse,
 ): Promise<void> {
