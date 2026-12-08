@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Linking, ScrollView, View } from 'react-native';
@@ -5,6 +6,7 @@ import { Linking, ScrollView, View } from 'react-native';
 import { AppText } from '@/components/AppText';
 import { IconButton } from '@/components/IconButton';
 import { BackIcon } from '@/components/icons';
+import { Logo } from '@/components/Logo';
 import { useScreenInsets } from '@/components/Screen';
 import { Segmented } from '@/components/Segmented';
 import { OptionSheet } from '@/components/Sheet';
@@ -34,6 +36,7 @@ type OpenSheet = 'frequency' | 'dayTime' | 'theme' | null;
 const FREQUENCIES: readonly SummaryFrequency[] = ['every3days', 'weekly', 'biweekly', 'never'];
 const THEMES: readonly ThemePreference[] = ['auto', 'light', 'dark'];
 const TONE_OPTIONS = PRESET_TONES.map((key) => ({ key, label: TONE_PRESETS[key].label }));
+const APP_VERSION = Constants.expoConfig?.version ?? '1.0.0';
 
 export function SettingsScreen() {
   const router = useRouter();
@@ -90,7 +93,7 @@ export function SettingsScreen() {
           <IconButton label="Volver" onPress={goBack}>
             <BackIcon color={colors.text} />
           </IconButton>
-          <AppText size={22} weight="semibold" accessibilityRole="header">
+          <AppText size={20} weight="semibold" accessibilityRole="header">
             Ajustes
           </AppText>
         </View>
@@ -171,6 +174,20 @@ export function SettingsScreen() {
             <LinkRow label="Exportar copia" isLast onPress={() => void onExport()} />
           </Card>
         </Section>
+
+        <View
+          accessible
+          accessibilityLabel={`Mober, versión ${APP_VERSION}. Lo que te deben, recordado.`}
+          style={{ alignItems: 'center', gap: 4, marginTop: 12 }}
+        >
+          <Logo size={20} />
+          <AppText size={13} secondary align="center">
+            Lo que te deben, recordado.
+          </AppText>
+          <AppText size={12} secondary align="center" tabular>
+            Versión {APP_VERSION}
+          </AppText>
+        </View>
       </ScrollView>
 
       <OptionSheet
