@@ -12,6 +12,8 @@ export const palette = {
   textGrey: '#6E6E6A',
   green: '#00C26F',
   greenText: '#067A46',
+  /** € sobre fondo claro: el verde Mober algo más oscuro para que se lea (3,3:1 sobre niebla). */
+  greenSymbol: '#009A58',
   greenNight: '#2EE88C',
   greenSoft: '#E3F7EC',
   black: '#000000',
@@ -46,6 +48,10 @@ export interface ThemeColors {
   onAccent: string;
   /** Verde legible para enlaces y texto. */
   accentText: string;
+  /** Símbolo € de las cantidades grandes y del logo, sobre el fondo de la pantalla. */
+  currency: string;
+  /** Símbolo € sobre la tarjeta del total. */
+  heroCurrency: string;
   /** Verde muy suave: burbuja del mensaje y check de pagado. */
   accentSoft: string;
   /** Superficie de máximo contraste: etiqueta "+30 días", chip seleccionado. */
@@ -77,6 +83,8 @@ export const lightColors: ThemeColors = {
   accent: palette.green,
   onAccent: palette.ink,
   accentText: palette.greenText,
+  currency: palette.greenSymbol,
+  heroCurrency: palette.green,
   accentSoft: palette.greenSoft,
   inverse: palette.ink,
   onInverse: palette.white,
@@ -105,6 +113,8 @@ export const darkColors: ThemeColors = {
   accent: palette.greenNight,
   onAccent: palette.ink,
   accentText: palette.greenNight,
+  currency: palette.greenNight,
+  heroCurrency: palette.greenNight,
   accentSoft: '#12301F',
   inverse: palette.white,
   onInverse: palette.ink,

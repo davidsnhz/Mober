@@ -72,6 +72,7 @@ el verde nunca ocupa más del 10 % de la pantalla, así siempre llama la atenci�
 | Gris texto  | #6E6E6A | Conceptos, fechas, texto secundario                                           |
 | Verde Mober | #00C26F | Botones, símbolo € del total y del logo, estados de "pagado"; con texto negro |
 | Verde texto | #067A46 | Texto verde sobre blanco (contraste legible)                                  |
+| Verde €     | #009A58 | El € de las cantidades grandes y del logo sobre fondo claro (3,3:1)           |
 | Verde noche | #2EE88C | El verde del modo oscuro, sobre negro                                         |
 
 **Tipografía.** Inter en toda la app, con cifras tabulares para que las cantidades queden

@@ -49,6 +49,7 @@ export function TotalCard({ totals }: { totals: Totals }) {
         value={formatAmount(animatedTotal)}
         size={48}
         color={colors.heroText}
+        onHero
         accessibilityLabel={`Te deben ${formatMoney(totals.totalCents)}`}
       />
       <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>

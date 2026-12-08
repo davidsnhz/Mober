@@ -10,6 +10,8 @@ interface BigAmountProps {
   /** Tamaño de la cifra: 48 en Inicio y detalle, 56 en Nueva deuda. */
   size?: number;
   color?: string;
+  /** Va sobre la tarjeta negra del total: el € usa el verde Mober de siempre. */
+  onHero?: boolean;
   accessibilityLabel?: string;
 }
 
@@ -17,7 +19,13 @@ interface BigAmountProps {
  * Cantidad protagonista: cifra en semibold con tracking negativo y el símbolo € a un ~60 % del
  * tamaño, en verde. La cifra va en el color del texto (blanca en oscuro), nunca en verde.
  */
-export function BigAmount({ value, size = 48, color, accessibilityLabel }: BigAmountProps) {
+export function BigAmount({
+  value,
+  size = 48,
+  color,
+  onHero = false,
+  accessibilityLabel,
+}: BigAmountProps) {
   const { colors } = useTheme();
   const euroSize = Math.round(size * 0.62);
   return (
@@ -41,7 +49,7 @@ export function BigAmount({ value, size = 48, color, accessibilityLabel }: BigAm
       <AppText
         size={euroSize}
         weight="semibold"
-        color={colors.accent}
+        color={onHero ? colors.heroCurrency : colors.currency}
         maxFontSizeMultiplier={1}
         style={{ marginLeft: 6, lineHeight: size * 1.15 }}
       >

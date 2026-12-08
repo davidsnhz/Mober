@@ -25,7 +25,7 @@ export function Logo({ size = 26 }: { size?: number }) {
       <AppText
         size={size / 2}
         weight="bold"
-        color={colors.accent}
+        color={colors.currency}
         maxFontSizeMultiplier={1}
         style={{ marginLeft: 2, lineHeight: size / 2, marginTop: size * 0.14 }}
       >
