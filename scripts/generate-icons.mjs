@@ -106,10 +106,11 @@ async function writeSocialImage(file) {
   const tagline = 'Lo que te deben, recordado.';
   const tagSize = 46;
   const tagWidth = textPath(medium, tagline, 0, 0, tagSize, -0.01).width;
-  // El eslogan se centra bajo la palabra "mober", sin contar el €: centrado en el lienzo, el € tira
-  // del conjunto a la derecha y el eslogan parece descolgado.
+  // El eslogan se centra bajo la palabra "mober" (el € tira del conjunto a la derecha y, centrado en
+  // el lienzo, parece descolgado), con un pequeño ajuste óptico hacia el €.
   const wordCenter = left + wordWidth / 2;
-  const tag = textPath(medium, tagline, wordCenter - tagWidth / 2, 440, tagSize, -0.01);
+  const tagNudge = 14;
+  const tag = textPath(medium, tagline, wordCenter - tagWidth / 2 + tagNudge, 440, tagSize, -0.01);
 
   const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${INK}"/><path d="${word.d}" fill="${WHITE}"/><path d="${euro}" fill="${GREEN}"/><path d="${tag.d}" fill="#A3A3A0"/></svg>`;
   const target = resolve(root, file);
