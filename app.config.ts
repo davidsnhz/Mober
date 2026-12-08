@@ -2,6 +2,7 @@ import type { ExpoConfig } from 'expo/config';
 
 const INK = '#0B0B0C';
 const GREEN = '#00C26F';
+const FOG = '#F4F4F2';
 
 const config: ExpoConfig = {
   name: 'Mober',
@@ -15,6 +16,11 @@ const config: ExpoConfig = {
   primaryColor: GREEN,
   ios: {
     bundleIdentifier: 'com.mober.app',
+    icon: {
+      light: './assets/icon.png',
+      dark: './assets/icon-ios-dark.png',
+      tinted: './assets/icon-ios-tinted.png',
+    },
     supportsTablet: false,
     infoPlist: {
       CFBundleDevelopmentRegion: 'es',
@@ -44,8 +50,8 @@ const config: ExpoConfig = {
     name: 'Mober',
     shortName: 'Mober',
     description: 'Lo que te deben, recordado.',
-    themeColor: INK,
-    backgroundColor: '#F4F4F2',
+    // theme-color va en public/index.html, una etiqueta para claro y otra para oscuro.
+    backgroundColor: FOG,
   },
   plugins: [
     [
@@ -64,10 +70,11 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        backgroundColor: INK,
+        // El mismo fondo que la primera pantalla: gris niebla en claro y negro en oscuro.
+        backgroundColor: FOG,
         image: './assets/splash-icon.png',
         imageWidth: 160,
-        dark: { backgroundColor: '#000000', image: './assets/splash-icon.png' },
+        dark: { backgroundColor: '#000000', image: './assets/splash-icon-dark.png' },
       },
     ],
     [

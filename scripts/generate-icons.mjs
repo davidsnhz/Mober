@@ -17,6 +17,8 @@ const font = opentype.parse(
 const INK = '#0B0B0C';
 const WHITE = '#FFFFFF';
 const GREEN = '#00C26F';
+// € sobre fondo claro: el verde Mober algo más oscuro, como en la app (src/theme/theme.ts).
+const GREEN_SYMBOL = '#009A58';
 
 // Medidas del diseño (icono de 140 px): "m" a 100 px y "€" a 35 px.
 const DESIGN = 140;
@@ -122,10 +124,15 @@ console.warn('Generando iconos de Mober:');
 
 // App nativa
 await write('assets/icon.png', { size: 1024, background: INK });
+// Variantes de iOS 18: oscura y tintada, sobre transparente para que el sistema ponga el fondo.
+await write('assets/icon-ios-dark.png', { size: 1024 });
+await write('assets/icon-ios-tinted.png', { size: 1024, euroColor: WHITE });
 // Icono adaptable de Android: el sistema recorta, así que la marca va en la zona segura central.
 await write('assets/adaptive-icon.png', { size: 1024, scale: 0.62 });
 await write('assets/adaptive-icon-monochrome.png', { size: 1024, scale: 0.62, euroColor: WHITE });
-await write('assets/splash-icon.png', { size: 512 });
+// Pantalla de carga: mismo fondo que Inicio, para que no haya un fogonazo al abrir la app.
+await write('assets/splash-icon.png', { size: 512, mColor: INK, euroColor: GREEN_SYMBOL });
+await write('assets/splash-icon-dark.png', { size: 512 });
 // Icono pequeño de las notificaciones en Android: silueta blanca sobre transparente.
 await write('assets/notification-icon.png', { size: 96, scale: 1.1, euroColor: WHITE });
 await write('assets/favicon.png', { size: 96, background: INK, radius: 0.22 });

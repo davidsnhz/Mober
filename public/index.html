@@ -31,7 +31,9 @@
     <meta property="og:image:alt" content="Logotipo de Mober: lo que te deben, recordado." />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta name="theme-color" content="#F4F4F2" />
+    <!-- Color de la barra del navegador antes de que cargue la app; luego lo ajusta WebFrame. -->
+    <meta name="theme-color" content="#F4F4F2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="color-scheme" content="light dark" />
 
     <!-- PWA: "Añadir a pantalla de inicio" -->

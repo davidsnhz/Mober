@@ -16,9 +16,10 @@ export function WebFrame({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.style.backgroundColor = pageColor;
     document.body.style.backgroundColor = pageColor;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', framed ? palette.fog : colors.background);
+    // Hay una etiqueta para claro y otra para oscuro; si eliges el tema en Ajustes, mandan las dos.
+    document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+      meta.setAttribute('content', framed ? palette.fog : colors.background);
+    });
   }, [pageColor, framed, colors.background]);
 
   return (
