@@ -74,7 +74,7 @@ export function ToastHost() {
               justifyContent: 'center',
             }}
           >
-            <AppText size={15} weight="semibold" color={dark ? palette.greenNight : palette.green}>
+            <AppText size={15} weight="semibold" color={palette.green}>
               {toast.actionLabel}
             </AppText>
           </Touchable>

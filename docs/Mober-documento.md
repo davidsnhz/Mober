@@ -73,7 +73,9 @@ el verde nunca ocupa más del 10 % de la pantalla, así siempre llama la atenci�
 | Verde Mober | #00C26F | Botones, símbolo € del total y del logo, estados de "pagado"; con texto negro |
 | Verde texto | #067A46 | Texto verde sobre blanco (contraste legible)                                  |
 | Verde €     | #009A58 | El € de las cantidades grandes y del logo sobre fondo claro (3,3:1)           |
-| Verde noche | #2EE88C | El verde del modo oscuro, sobre negro                                         |
+
+Sobre negro (modo oscuro, tarjeta del total e icono) se usa siempre el Verde Mober #00C26F, para
+que el icono y la app tengan el mismo verde. El antiguo "verde noche" #2EE88C ya no se usa.
 
 **Tipografía.** Inter en toda la app, con cifras tabulares para que las cantidades queden
 alineadas. El total va en 44–56 pt y peso semibold; el resto en 15–17 pt.
@@ -83,8 +85,8 @@ alineadas. El total va en 44–56 pt y peso semibold; el resto en 15–17 pt.
 - La cantidad es la protagonista: lo primero que se ve en cada pantalla es un número.
 - Una acción principal por pantalla, siempre en verde y al alcance del pulgar.
 - Sin iconos decorativos ni ilustraciones: iniciales en círculo para cada persona.
-- Feedback táctil (vibración suave) al guardar y al marcar como pagado.
-- Modo oscuro desde el primer día: negro puro, blanco y verde noche.
+- Feedback táctil (vibración suave) al guardar y al marcar como cobrado.
+- Modo oscuro desde el primer día: negro puro, blanco y el mismo verde Mober.
 
 **Logo.** Una "m" minúscula en negro con un € pequeño en verde arriba a la derecha: la m de
 _money_ y el dinero en una sola marca. El icono de la app es la misma "m" sobre fondo negro o

@@ -1,6 +1,7 @@
 /**
  * Tokens de diseño de Mober. Único origen de colores, tipografía, radios y espaciados.
- * Regla de marca: el verde nunca ocupa más del 10 % de la pantalla.
+ * Regla de marca: el verde nunca ocupa más del 10 % de la pantalla. Sobre negro siempre es el
+ * mismo verde Mober, igual que en el icono.
  */
 
 export const palette = {
@@ -14,7 +15,6 @@ export const palette = {
   greenText: '#067A46',
   /** € sobre fondo claro: el verde Mober algo más oscuro para que se lea (3,3:1 sobre niebla). */
   greenSymbol: '#009A58',
-  greenNight: '#2EE88C',
   greenSoft: '#E3F7EC',
   black: '#000000',
   nightCard: '#161618',
@@ -52,7 +52,7 @@ export interface ThemeColors {
   currency: string;
   /** Símbolo € sobre la tarjeta del total. */
   heroCurrency: string;
-  /** Verde muy suave: burbuja del mensaje y check de pagado. */
+  /** Verde muy suave: burbuja del mensaje y check de cobrado. */
   accentSoft: string;
   /** Superficie de máximo contraste: etiqueta "+30 días", chip seleccionado. */
   inverse: string;
@@ -110,11 +110,11 @@ export const darkColors: ThemeColors = {
   textSecondary: palette.nightTextGrey,
   separator: palette.nightChip,
   line: palette.nightChip,
-  accent: palette.greenNight,
+  accent: palette.green,
   onAccent: palette.ink,
-  accentText: palette.greenNight,
-  currency: palette.greenNight,
-  heroCurrency: palette.greenNight,
+  accentText: palette.green,
+  currency: palette.green,
+  heroCurrency: palette.green,
   accentSoft: '#12301F',
   inverse: palette.white,
   onInverse: palette.ink,
