@@ -144,7 +144,7 @@ export function SwipeToPayRow({
         ]}
       >
         <CheckIcon size={18} color={colors.onAccent} />
-        <AppText size={14} weight="semibold" color={colors.onAccent}>
+        <AppText size={15} weight="semibold" color={colors.onAccent}>
           Cobrado
         </AppText>
       </Animated.View>

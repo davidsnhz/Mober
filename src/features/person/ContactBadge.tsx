@@ -56,7 +56,7 @@ export function ContactBadge({ linked, onLink }: ContactBadgeProps) {
         </AppText>
       </Touchable>
       {contactsAvailable ? null : (
-        <AppText size={11} secondary>
+        <AppText size={12} secondary>
           {NATIVE_ONLY_NOTE}
         </AppText>
       )}

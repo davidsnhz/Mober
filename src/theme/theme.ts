@@ -151,6 +151,32 @@ export const spacing = {
   xxl: 24,
 } as const;
 
+/**
+ * Escala tipográfica: los únicos tamaños de texto de la app. AppText solo acepta estos valores;
+ * el logo, el € y las iniciales del avatar van aparte porque son proporcionales a su pieza.
+ */
+export const typeScale = {
+  /** Etiquetas pequeñas y notas: "+30 días", "Disponible en la app…". */
+  caption: 12,
+  /** Texto secundario de las filas y cabeceras de sección. */
+  footnote: 13,
+  /** Texto de apoyo, chips y botones de opción. */
+  subhead: 15,
+  /** Texto principal: nombres, conceptos y cantidades de las listas. */
+  body: 16,
+  /** Títulos de hojas y modales, y texto de los botones grandes. */
+  headline: 17,
+  /** Títulos de pantalla y nombre de la persona. */
+  title: 20,
+  /** Logo, estado vacío y teclado numérico. */
+  largeTitle: 26,
+  /** Cantidades protagonistas. */
+  display: 48,
+  displayLarge: 56,
+} as const;
+
+export type TextSize = (typeof typeScale)[keyof typeof typeScale];
+
 export const layout = {
   /** Margen lateral de todas las pantallas. */
   screenPadding: 20,

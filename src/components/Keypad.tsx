@@ -43,7 +43,7 @@ export function Keypad({ onKey }: KeypadProps) {
               {key === 'del' ? (
                 <BackspaceIcon color={colors.text} />
               ) : (
-                <AppText size={24} weight="medium" tabular maxFontSizeMultiplier={1}>
+                <AppText size={26} weight="medium" tabular maxFontSizeMultiplier={1}>
                   {key}
                 </AppText>
               )}

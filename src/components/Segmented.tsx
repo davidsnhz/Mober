@@ -51,7 +51,7 @@ export function Segmented<T extends string>({ options, value, onChange }: Segmen
             }}
           >
             <AppText
-              size={14}
+              size={15}
               weight={selected ? 'semibold' : 'medium'}
               color={selected ? colors.onInverse : colors.text}
               numberOfLines={1}

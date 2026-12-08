@@ -1,6 +1,6 @@
 import { View } from 'react-native';
 
-import { useTheme } from '@/theme';
+import { useTheme, type typeScale } from '@/theme';
 
 import { AppText } from './AppText';
 
@@ -8,7 +8,7 @@ interface BigAmountProps {
   /** Texto de la cantidad sin símbolo: "147,50". */
   value: string;
   /** Tamaño de la cifra: 48 en Inicio y detalle, 56 en Nueva deuda. */
-  size?: number;
+  size?: (typeof typeScale)['display' | 'displayLarge'];
   color?: string;
   /** Va sobre la tarjeta negra del total: el € usa el verde Mober de siempre. */
   onHero?: boolean;
@@ -47,7 +47,7 @@ export function BigAmount({
         {value}
       </AppText>
       <AppText
-        size={euroSize}
+        fontSize={euroSize}
         weight="semibold"
         color={onHero ? colors.heroCurrency : colors.currency}
         maxFontSizeMultiplier={1}

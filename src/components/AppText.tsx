@@ -1,11 +1,14 @@
 import { Text, type TextProps, type TextStyle } from 'react-native';
 
-import { fonts, useTheme } from '@/theme';
+import { fonts, useTheme, type TextSize } from '@/theme';
 
 export type FontWeight = keyof typeof fonts;
 
 export interface AppTextProps extends TextProps {
-  size?: number;
+  /** Tamaño de la escala tipográfica (typeScale). */
+  size?: TextSize;
+  /** Tamaño libre, solo para piezas proporcionales: el logo, el € y las iniciales del avatar. */
+  fontSize?: number;
   weight?: FontWeight;
   color?: string;
   /** Usa el gris de texto secundario del tema. */
@@ -18,6 +21,7 @@ export interface AppTextProps extends TextProps {
 /** Texto base de la app: Inter, color del tema y escalado de fuente acotado. */
 export function AppText({
   size = 16,
+  fontSize,
   weight = 'regular',
   color,
   secondary = false,
@@ -34,7 +38,7 @@ export function AppText({
       style={[
         {
           fontFamily: fonts[weight],
-          fontSize: size,
+          fontSize: fontSize ?? size,
           color: color ?? (secondary ? colors.textSecondary : colors.text),
           textAlign: align,
         },

@@ -35,7 +35,7 @@ export function MessagePreview({ tone, customTemplate }: MessagePreviewProps) {
         paddingHorizontal: 12,
       }}
     >
-      <AppText size={14} color={dark ? palette.white : palette.ink} style={{ lineHeight: 20.3 }}>
+      <AppText size={15} color={dark ? palette.white : palette.ink} style={{ lineHeight: 21 }}>
         {message}
       </AppText>
     </View>

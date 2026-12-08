@@ -30,7 +30,7 @@ export function Avatar({ name, size = 44, strong = false }: AvatarProps) {
       }}
     >
       <AppText
-        size={Math.round(size * 0.34)}
+        fontSize={Math.round(size * 0.34)}
         weight="semibold"
         color={strong ? colors.onAvatarStrong : colors.text}
         maxFontSizeMultiplier={1}

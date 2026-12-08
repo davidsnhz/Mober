@@ -15,7 +15,7 @@ export function Logo({ size = 26 }: { size?: number }) {
       style={{ flexDirection: 'row', alignItems: 'flex-start' }}
     >
       <AppText
-        size={size}
+        fontSize={size}
         weight="bold"
         maxFontSizeMultiplier={1}
         style={{ letterSpacing: -0.04 * size, lineHeight: size * 1.2 }}
@@ -23,7 +23,7 @@ export function Logo({ size = 26 }: { size?: number }) {
         mober
       </AppText>
       <AppText
-        size={size / 2}
+        fontSize={size / 2}
         weight="bold"
         color={colors.currency}
         maxFontSizeMultiplier={1}

@@ -56,7 +56,7 @@ export function HistoryScreen() {
         <IconButton label="Volver" onPress={goBack}>
           <BackIcon color={colors.text} />
         </IconButton>
-        <AppText size={22} weight="semibold" accessibilityRole="header">
+        <AppText size={20} weight="semibold" accessibilityRole="header">
           Historial
         </AppText>
       </View>

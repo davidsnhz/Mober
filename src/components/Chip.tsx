@@ -49,7 +49,7 @@ export function Chip({
         borderColor: colors.dashedBorder,
       }}
     >
-      <AppText size={14} weight="medium" color={selected ? colors.onInverse : colors.text}>
+      <AppText size={15} weight="medium" color={selected ? colors.onInverse : colors.text}>
         {label}
       </AppText>
     </Touchable>

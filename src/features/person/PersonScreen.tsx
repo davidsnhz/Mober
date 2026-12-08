@@ -229,7 +229,7 @@ export function PersonScreen({ personId }: { personId: string }) {
             size={48}
             accessibilityLabel={`Te debe ${formatMoney(totalCents)}`}
           />
-          <AppText size={14} secondary tabular>
+          <AppText size={15} secondary tabular>
             {summary}
           </AppText>
         </View>
