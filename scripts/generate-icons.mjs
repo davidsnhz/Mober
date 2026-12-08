@@ -64,6 +64,56 @@ async function write(file, options) {
   console.warn(`  ${file} (${options.size} px)`);
 }
 
+function loadFont(weight) {
+  const file = resolve(root, `node_modules/@expo-google-fonts/inter/${weight}/Inter_${weight}.ttf`);
+  const data = readFileSync(file);
+  return opentype.parse(data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength));
+}
+
+/** Texto en trazados con tracking (en em), empezando en `x`. Devuelve el trazado y su ancho. */
+function textPath(typeface, text, x, baseline, size, tracking = 0) {
+  let cursor = x;
+  const parts = [];
+  for (const char of text) {
+    parts.push(typeface.getPath(char, cursor, baseline, size).toPathData(2));
+    cursor += typeface.getAdvanceWidth(char, size) + tracking * size;
+  }
+  return { d: parts.join(''), width: cursor - x - tracking * size };
+}
+
+/**
+ * Imagen de vista previa (1200 × 630) que enseñan WhatsApp, Telegram o iMessage al compartir el
+ * enlace: el logotipo "mober€" en blanco sobre negro tinta y el eslogan debajo.
+ */
+async function writeSocialImage(file) {
+  const width = 1200;
+  const height = 630;
+  const medium = loadFont('500Medium');
+
+  const wordSize = 200;
+  const tracking = -0.04;
+  const euroSize = wordSize / 2;
+  const euroGap = wordSize * 0.03;
+  const wordWidth = textPath(font, 'mober', 0, 0, wordSize, tracking).width;
+  const euroWidth = font.getAdvanceWidth('€', euroSize);
+  const left = (width - (wordWidth + euroGap + euroWidth)) / 2;
+  const baseline = 330;
+  const word = textPath(font, 'mober', left, baseline, wordSize, tracking);
+  const euro = font
+    .getPath('€', left + wordWidth + euroGap, baseline - wordSize * 0.42, euroSize)
+    .toPathData(2);
+
+  const tagline = 'Lo que te deben, recordado.';
+  const tagSize = 46;
+  const tagWidth = textPath(medium, tagline, 0, 0, tagSize, -0.01).width;
+  const tag = textPath(medium, tagline, (width - tagWidth) / 2, 440, tagSize, -0.01);
+
+  const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${INK}"/><path d="${word.d}" fill="${WHITE}"/><path d="${euro}" fill="${GREEN}"/><path d="${tag.d}" fill="#A3A3A0"/></svg>`;
+  const target = resolve(root, file);
+  await sharp(Buffer.from(image)).png().toFile(target);
+  console.warn(`  ${file} (${width} × ${height} px)`);
+}
+
 console.warn('Generando iconos de Mober:');
 
 // App nativa
@@ -81,5 +131,8 @@ await write('public/icon-192.png', { size: 192, background: INK });
 await write('public/icon-512.png', { size: 512, background: INK });
 await write('public/icon-maskable-512.png', { size: 512, scale: 0.78, background: INK });
 await write('public/apple-touch-icon.png', { size: 180, background: INK });
+
+// Vista previa al compartir el enlace
+await writeSocialImage('public/og.png');
 
 console.warn('Listo.');
