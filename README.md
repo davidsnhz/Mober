@@ -188,6 +188,7 @@ diferencia. La elección se recuerda para que los datos no cambien de sitio entr
 - [Documento de proyecto](docs/Mober-documento.md): funciones, notificaciones, identidad y hoja
   de ruta.
 - [Pantallas de diseño](docs/diseno/): las ocho pantallas de referencia.
+- [Guía de marca](docs/marca/): logotipo e icono en SVG, colores, tipografía y voz.
 
 Cosas que de momento no voy a meter: widget, pagos parciales, dividir gastos, fecha prometida,
 Face ID, cuentas/nube y la pestaña "Yo debo".

@@ -1,6 +1,6 @@
 // Genera todos los iconos de Mober a partir de la identidad: una "m" de Inter 700 con el símbolo
 // del euro pequeño y verde arriba a la derecha. Uso: npm run icons
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -27,13 +27,18 @@ const EURO_SIZE = 35;
 const M_BASELINE = 100.4;
 const EURO_BASELINE = 54.9;
 const EURO_RIGHT = 127;
+// Centrado óptico: con la "m" centrada, el € carga el conjunto hacia la derecha (7,7 px de 140).
+// Se corrige algo más de la mitad, porque el € es pequeño y pesa menos que la "m".
+const OPTICAL_SHIFT = -5;
 
 /** Trazados de la marca en el lienzo de 140 px. */
 function markPaths(mColor, euroColor) {
   const mWidth = font.getAdvanceWidth('m', M_SIZE);
   const euroWidth = font.getAdvanceWidth('€', EURO_SIZE);
-  const m = font.getPath('m', (DESIGN - mWidth) / 2, M_BASELINE, M_SIZE).toPathData(2);
-  const euro = font.getPath('€', EURO_RIGHT - euroWidth, EURO_BASELINE, EURO_SIZE).toPathData(2);
+  const mLeft = (DESIGN - mWidth) / 2 + OPTICAL_SHIFT;
+  const euroLeft = EURO_RIGHT - euroWidth + OPTICAL_SHIFT;
+  const m = font.getPath('m', mLeft, M_BASELINE, M_SIZE).toPathData(2);
+  const euro = font.getPath('€', euroLeft, EURO_BASELINE, EURO_SIZE).toPathData(2);
   return `<path d="${m}" fill="${mColor}"/><path d="${euro}" fill="${euroColor}"/>`;
 }
 
@@ -120,6 +125,47 @@ async function writeSocialImage(file) {
   console.warn(`  ${file} (${width} × ${height} px)`);
 }
 
+/**
+ * Logotipo "mober€" en SVG, recortado a su contorno con un margen igual a la altura de la "o"
+ * (el espacio libre mínimo de la guía de marca). Mismas proporciones que el componente Logo.
+ */
+function writeWordmark(file, textColor, euroColor) {
+  const size = 100;
+  const tracking = -0.04;
+  const word = textPath(font, 'mober', 0, 0, size, tracking);
+  const euroLeft = word.width + size * 0.03;
+  const euroBaseline = -size * 0.42;
+  const euro = font.getPath('€', euroLeft, euroBaseline, size / 2);
+
+  // Contorno real de los trazos para recortar el lienzo.
+  const boxes = [euro.getBoundingBox()];
+  let cursor = 0;
+  for (const char of 'mober') {
+    boxes.push(font.getPath(char, cursor, 0, size).getBoundingBox());
+    cursor += font.getAdvanceWidth(char, size) + tracking * size;
+  }
+  const x1 = Math.min(...boxes.map((box) => box.x1));
+  const y1 = Math.min(...boxes.map((box) => box.y1));
+  const x2 = Math.max(...boxes.map((box) => box.x2));
+  const y2 = Math.max(...boxes.map((box) => box.y2));
+  // Espacio libre: la altura de la "o" (la parte superior queda por encima de la línea base).
+  const clear = -font.getPath('o', 0, 0, size).getBoundingBox().y1;
+
+  const left = x1 - clear;
+  const top = y1 - clear;
+  const width = x2 - x1 + clear * 2;
+  const height = y2 - y1 + clear * 2;
+  const image = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left.toFixed(1)} ${top.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}" width="${Math.round(width * 2)}" height="${Math.round(height * 2)}"><title>Mober</title><path d="${word.d}" fill="${textColor}"/><path d="${euro.toPathData(2)}" fill="${euroColor}"/></svg>\n`;
+  writeSvg(file, image);
+}
+
+function writeSvg(file, image) {
+  const target = resolve(root, file);
+  mkdirSync(dirname(target), { recursive: true });
+  writeFileSync(target, image);
+  console.warn(`  ${file}`);
+}
+
 console.warn('Generando iconos de Mober:');
 
 // App nativa
@@ -145,5 +191,12 @@ await write('public/apple-touch-icon.png', { size: 180, background: INK });
 
 // Vista previa al compartir el enlace
 await writeSocialImage('public/og.png');
+
+// Archivos de marca en vectorial (docs/marca)
+writeWordmark('docs/marca/logotipo.svg', INK, GREEN_SYMBOL);
+writeWordmark('docs/marca/logotipo-blanco.svg', WHITE, GREEN);
+writeSvg('docs/marca/icono.svg', `${svg({ size: 1024, background: INK })}\n`);
+writeSvg('docs/marca/simbolo.svg', `${svg({ size: 140, mColor: INK, euroColor: GREEN_SYMBOL })}\n`);
+writeSvg('docs/marca/simbolo-blanco.svg', `${svg({ size: 140 })}\n`);
 
 console.warn('Listo.');
