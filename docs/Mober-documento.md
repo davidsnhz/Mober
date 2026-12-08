@@ -90,7 +90,7 @@ alineadas. El total va en 44–56 pt y peso semibold; el resto en 15–17 pt.
 
 **Logo.** Una "m" minúscula en negro con un € pequeño en verde arriba a la derecha: la m de
 _money_ y el dinero en una sola marca. El icono de la app es la misma "m" sobre fondo negro o
-blanco, y el logotipo completo es "mober€".
+blanco. El logotipo completo es "mob€r", con el € verde en lugar de la "e".
 
 ## Pantallas y flujo de uso
 

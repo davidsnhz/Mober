@@ -11,11 +11,12 @@ a mano.
 | ![Logotipo de Mober](logotipo.svg)        | ![Logotipo de Mober en blanco](logotipo-blanco.svg) |
 | `logotipo.svg`: negro tinta y € `#009A58` | `logotipo-blanco.svg`: blanco y € `#00C26F`         |
 
-"mober" en Inter Bold, minúsculas y con el espaciado algo cerrado (−4 %), y un € a la mitad de
-tamaño arriba a la derecha. Es el único elemento de color del logo.
+"mob€r": "mober" en Inter Bold, minúsculas y con el espaciado algo cerrado (−4 %), con la "e"
+cambiada por un € de Inter Black al 76 % del tamaño, que así mide y pesa como las demás letras. El
+€ es el único elemento de color del logo. En un texto el nombre se escribe normal: Mober.
 
 - **Espacio libre:** alrededor del logo, como mínimo la altura de la "o". Los SVG ya lo incluyen.
-- **Tamaño mínimo:** 16 px de altura de letra (el € queda a 8 px). Por debajo, usa el símbolo.
+- **Tamaño mínimo:** 16 px de cuerpo. Por debajo, usa el símbolo.
 
 ## Símbolo e icono
 
@@ -24,7 +25,8 @@ tamaño arriba a la derecha. Es el único elemento de color del logo.
 | ![Icono](icono.svg)            | ![Símbolo](simbolo.svg) | ![Símbolo en blanco](simbolo-blanco.svg) |
 | `icono.svg`: fondo negro tinta | `simbolo.svg`           | `simbolo-blanco.svg`                     |
 
-La "m" con el € pequeño. El conjunto va desplazado un poco a la izquierda para que se vea
+La "m" con el € pequeño arriba a la derecha: el logotipo es para tamaños grandes y el símbolo
+para los pequeños (icono, pestaña del navegador, notificaciones). El conjunto va desplazado un poco a la izquierda para que se vea
 centrado: el € pesa menos que la "m". En las versiones monocromas (icono tintado de iOS, icono
 monocromo de Android, notificaciones) el € va en blanco como la "m".
 
@@ -68,7 +70,8 @@ src/theme/theme.ts; la app no acepta otros):
 
 ## Lo que no se hace
 
-- Cambiar el color del € o ponerlo en otro sitio que no sea arriba a la derecha.
+- Cambiar el color del €, o moverlo: en el logotipo va en lugar de la "e" y en el símbolo arriba a
+  la derecha de la "m".
 - Estirar, inclinar, añadir sombras, degradados o contornos.
 - Poner el logo sobre fotos o sobre el verde.
 - Texto blanco sobre el verde Mober.
