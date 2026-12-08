@@ -58,21 +58,20 @@ export function PersonRow({ summary, now, index, isLast, onPress }: PersonRowPro
           <AppText size={16} weight="semibold" numberOfLines={1}>
             {person.name}
           </AppText>
-          {/* El concepto se recorta si no cabe; "hace X días" se ve siempre entero. */}
-          <View style={{ flexDirection: 'row' }}>
-            <AppText size={13} secondary numberOfLines={1} style={{ flexShrink: 1 }}>
-              {what}
-            </AppText>
-            <AppText size={13} secondary numberOfLines={1} style={{ flexShrink: 0, marginLeft: 4 }}>
-              · {ago}
-            </AppText>
-          </View>
+          {/* El concepto tiene la línea para él solo; la antigüedad va bajo la cantidad. */}
+          <AppText size={13} secondary numberOfLines={1}>
+            {what}
+          </AppText>
         </View>
-        <View style={{ alignItems: 'flex-end', gap: 4 }}>
+        <View style={{ alignItems: 'flex-end', gap: 2 }}>
           <AppText size={16} weight="semibold" tabular>
             {amount}
           </AppText>
-          {isOld ? (
+          {!isOld ? (
+            <AppText size={13} secondary numberOfLines={1}>
+              {ago}
+            </AppText>
+          ) : (
             <View
               style={{
                 backgroundColor: colors.inverse,
@@ -81,11 +80,11 @@ export function PersonRow({ summary, now, index, isLast, onPress }: PersonRowPro
                 paddingHorizontal: 8,
               }}
             >
-              <AppText size={11} weight="semibold" color={colors.onInverse}>
+              <AppText size={12} weight="semibold" color={colors.onInverse}>
                 +30 días
               </AppText>
             </View>
-          ) : null}
+          )}
         </View>
       </Touchable>
     </Animated.View>
