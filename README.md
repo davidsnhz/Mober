@@ -7,7 +7,7 @@ Apuntar una deuda son unos segundos: cantidad, nombre y, si quieres, el concepto
 cuentas ni servidor, todo se queda en el móvil. También la he sacado como web para poder
 pasar un enlace y probarla.
 
-**Versión web:** https://mober-beta.vercel.app
+**Versión web:** https://moberapp.vercel.app
 
 **Repositorio:** https://github.com/davidsnhz/Mober
 
@@ -98,10 +98,13 @@ Otros comandos:
 
 ### Como web
 
-Abre https://mober-beta.vercel.app en el navegador del móvil. Para tenerla como una app:
+Abre https://moberapp.vercel.app en el navegador del móvil. Para tenerla como una app:
 
 - **iPhone (Safari):** Compartir → _Añadir a pantalla de inicio_.
 - **Android (Chrome):** menú ⋮ → _Añadir a pantalla de inicio_ o _Instalar app_.
+
+La dirección anterior, https://mober-beta.vercel.app, sigue funcionando. En web los datos se
+guardan en el navegador y por dirección, así que quien la usaba conserva allí sus deudas.
 
 En web no existen las notificaciones, vincular contactos ni la vibración: aparecen desactivados
 con la nota "Disponible en la app de iOS y Android".
