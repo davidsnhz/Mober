@@ -103,8 +103,8 @@ Abre https://moberapp.vercel.app en el navegador del móvil. Para tenerla como u
 - **iPhone (Safari):** Compartir → _Añadir a pantalla de inicio_.
 - **Android (Chrome):** menú ⋮ → _Añadir a pantalla de inicio_ o _Instalar app_.
 
-La dirección anterior, https://mober-beta.vercel.app, sigue funcionando. En web los datos se
-guardan en el navegador y por dirección, así que quien la usaba conserva allí sus deudas.
+La dirección anterior, https://mober-beta.vercel.app, redirige a esta. En web los datos se
+guardan en el navegador y por dirección, así que lo apuntado en la antigua no pasa a la nueva.
 
 En web no existen las notificaciones, vincular contactos ni la vibración: aparecen desactivados
 con la nota "Disponible en la app de iOS y Android".
