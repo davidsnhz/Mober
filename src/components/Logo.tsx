@@ -1,36 +1,38 @@
 import { View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 
 import { useTheme } from '@/theme';
 
-import { AppText } from './AppText';
+import { LOGO_PATHS } from './logoPaths';
 
-/** Logotipo: "mober" en Inter 700 minúscula con un € pequeño y verde arriba a la derecha. */
+// Inter deja la línea base a ~0,96 del cuerpo en una línea de 1,2: el logotipo se coloca igual
+// que un texto de ese tamaño, para que no salte respecto a lo que tenga al lado.
+const LINE_HEIGHT = 1.2;
+const BASELINE = 0.96;
+
+/**
+ * Logotipo: "mob€r", con la "e" cambiada por un € verde. Se dibuja con los trazos de Inter que
+ * genera `npm run icons`, los mismos que los archivos de docs/marca.
+ */
 export function Logo({ size = 26 }: { size?: number }) {
   const { colors } = useTheme();
+  const scale = size / 100;
   return (
     <View
       accessible
       accessibilityRole="header"
       accessibilityLabel="Mober"
-      style={{ flexDirection: 'row', alignItems: 'flex-start' }}
+      style={{ height: size * LINE_HEIGHT }}
     >
-      <AppText
-        fontSize={size}
-        weight="bold"
-        maxFontSizeMultiplier={1}
-        style={{ letterSpacing: -0.04 * size, lineHeight: size * 1.2 }}
+      <Svg
+        width={LOGO_PATHS.width * scale}
+        height={LOGO_PATHS.height * scale}
+        viewBox={LOGO_PATHS.viewBox}
+        style={{ marginTop: size * BASELINE - LOGO_PATHS.top * scale }}
       >
-        mober
-      </AppText>
-      <AppText
-        fontSize={size / 2}
-        weight="bold"
-        color={colors.currency}
-        maxFontSizeMultiplier={1}
-        style={{ marginLeft: 2, lineHeight: size / 2, marginTop: size * 0.14 }}
-      >
-        €
-      </AppText>
+        <Path d={LOGO_PATHS.letters} fill={colors.text} />
+        <Path d={LOGO_PATHS.euro} fill={colors.currency} />
+      </Svg>
     </View>
   );
 }

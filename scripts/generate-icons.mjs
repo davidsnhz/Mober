@@ -88,9 +88,42 @@ function textPath(typeface, text, x, baseline, size, tracking = 0) {
   return { d: parts.join(''), width: cursor - x - tracking * size };
 }
 
+// Logotipo "mob€r": "mober" en Inter 700 con la "e" cambiada por un € de Inter 900 a 0,76 del
+// cuerpo, que así mide y pesa como las demás minúsculas. El icono sigue siendo la "m" con el €
+// pequeño (markPaths), que se distingue mejor a tamaño de icono.
+const black = loadFont('900Black');
+const LOGO_TRACKING = -0.04;
+const LOGO_EURO = 0.76;
+
+/** Trazados del logotipo con la línea base en `baseline`: letras, € y caja del conjunto. */
+function wordmarkPaths(x, baseline, size) {
+  let cursor = x;
+  const letters = [];
+  let euro = '';
+  const boxes = [];
+  for (const char of 'mober') {
+    const isEuro = char === 'e';
+    const face = isEuro ? black : font;
+    const glyph = isEuro ? '€' : char;
+    const glyphSize = isEuro ? size * LOGO_EURO : size;
+    const path = face.getPath(glyph, cursor, baseline, glyphSize);
+    if (isEuro) euro = path.toPathData(2);
+    else letters.push(path.toPathData(2));
+    boxes.push(path.getBoundingBox());
+    cursor += face.getAdvanceWidth(glyph, glyphSize) + LOGO_TRACKING * size;
+  }
+  const box = {
+    x1: Math.min(...boxes.map((b) => b.x1)),
+    y1: Math.min(...boxes.map((b) => b.y1)),
+    x2: Math.max(...boxes.map((b) => b.x2)),
+    y2: Math.max(...boxes.map((b) => b.y2)),
+  };
+  return { letters: letters.join(''), euro, box };
+}
+
 /**
  * Imagen de vista previa (1200 × 630) que enseñan WhatsApp, Telegram o iMessage al compartir el
- * enlace: el logotipo "mober€" en blanco sobre negro tinta y el eslogan debajo.
+ * enlace: el logotipo "mob€r" en blanco sobre negro tinta y el eslogan debajo, centrados.
  */
 async function writeSocialImage(file) {
   const width = 1200;
@@ -98,65 +131,59 @@ async function writeSocialImage(file) {
   const medium = loadFont('500Medium');
 
   const wordSize = 200;
-  const tracking = -0.04;
-  const euroSize = wordSize / 2;
-  const euroGap = wordSize * 0.03;
-  const wordWidth = textPath(font, 'mober', 0, 0, wordSize, tracking).width;
-  const euroWidth = font.getAdvanceWidth('€', euroSize);
-  const left = (width - (wordWidth + euroGap + euroWidth)) / 2;
   const baseline = 330;
-  const word = textPath(font, 'mober', left, baseline, wordSize, tracking);
-  const euro = font
-    .getPath('€', left + wordWidth + euroGap, baseline - wordSize * 0.42, euroSize)
-    .toPathData(2);
+  const probe = wordmarkPaths(0, baseline, wordSize).box;
+  const word = wordmarkPaths((width - (probe.x2 - probe.x1)) / 2 - probe.x1, baseline, wordSize);
 
   const tagline = 'Lo que te deben, recordado.';
   const tagSize = 46;
   const tagWidth = textPath(medium, tagline, 0, 0, tagSize, -0.01).width;
-  // El eslogan se centra bajo la palabra "mober" (el € tira del conjunto a la derecha y, centrado en
-  // el lienzo, parece descolgado), con un pequeño ajuste óptico hacia el €.
-  const wordCenter = left + wordWidth / 2;
-  const tagNudge = 14;
-  const tag = textPath(medium, tagline, wordCenter - tagWidth / 2 + tagNudge, 440, tagSize, -0.01);
+  const tag = textPath(medium, tagline, (width - tagWidth) / 2, 440, tagSize, -0.01);
 
-  const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${INK}"/><path d="${word.d}" fill="${WHITE}"/><path d="${euro}" fill="${GREEN}"/><path d="${tag.d}" fill="#A3A3A0"/></svg>`;
+  const image = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><rect width="${width}" height="${height}" fill="${INK}"/><path d="${word.letters}" fill="${WHITE}"/><path d="${word.euro}" fill="${GREEN}"/><path d="${tag.d}" fill="#A3A3A0"/></svg>`;
   const target = resolve(root, file);
   await sharp(Buffer.from(image)).png().toFile(target);
   console.warn(`  ${file} (${width} × ${height} px)`);
 }
 
 /**
- * Logotipo "mober€" en SVG, recortado a su contorno con un margen igual a la altura de la "o"
+ * Logotipo "mob€r" en SVG, recortado a su contorno con un margen igual a la altura de la "o"
  * (el espacio libre mínimo de la guía de marca). Mismas proporciones que el componente Logo.
  */
 function writeWordmark(file, textColor, euroColor) {
   const size = 100;
-  const tracking = -0.04;
-  const word = textPath(font, 'mober', 0, 0, size, tracking);
-  const euroLeft = word.width + size * 0.03;
-  const euroBaseline = -size * 0.42;
-  const euro = font.getPath('€', euroLeft, euroBaseline, size / 2);
-
-  // Contorno real de los trazos para recortar el lienzo.
-  const boxes = [euro.getBoundingBox()];
-  let cursor = 0;
-  for (const char of 'mober') {
-    boxes.push(font.getPath(char, cursor, 0, size).getBoundingBox());
-    cursor += font.getAdvanceWidth(char, size) + tracking * size;
-  }
-  const x1 = Math.min(...boxes.map((box) => box.x1));
-  const y1 = Math.min(...boxes.map((box) => box.y1));
-  const x2 = Math.max(...boxes.map((box) => box.x2));
-  const y2 = Math.max(...boxes.map((box) => box.y2));
+  const { letters, euro, box } = wordmarkPaths(0, 0, size);
   // Espacio libre: la altura de la "o" (la parte superior queda por encima de la línea base).
   const clear = -font.getPath('o', 0, 0, size).getBoundingBox().y1;
 
-  const left = x1 - clear;
-  const top = y1 - clear;
-  const width = x2 - x1 + clear * 2;
-  const height = y2 - y1 + clear * 2;
-  const image = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left.toFixed(1)} ${top.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}" width="${Math.round(width * 2)}" height="${Math.round(height * 2)}"><title>Mober</title><path d="${word.d}" fill="${textColor}"/><path d="${euro.toPathData(2)}" fill="${euroColor}"/></svg>\n`;
+  const left = box.x1 - clear;
+  const top = box.y1 - clear;
+  const width = box.x2 - box.x1 + clear * 2;
+  const height = box.y2 - box.y1 + clear * 2;
+  const image = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left.toFixed(1)} ${top.toFixed(1)} ${width.toFixed(1)} ${height.toFixed(1)}" width="${Math.round(width * 2)}" height="${Math.round(height * 2)}"><title>Mober</title><path d="${letters}" fill="${textColor}"/><path d="${euro}" fill="${euroColor}"/></svg>\n`;
   writeSvg(file, image);
+}
+
+/**
+ * Trazados del logotipo para el componente Logo de la app, a cuerpo 100 con la línea base en 0.
+ * Así la app dibuja exactamente lo mismo que los archivos de marca sin cargar Inter 900.
+ */
+function writeLogoModule(file) {
+  const { letters, euro, box } = wordmarkPaths(0, 0, 100);
+  const r = (n) => Math.round(n * 100) / 100;
+  const source = `// Generado por scripts/generate-icons.mjs (npm run icons). No editar a mano.
+// Logotipo "mob€r" a cuerpo 100: la línea base está en y = 0 y \`top\` es lo que sube sobre ella.
+export const LOGO_PATHS = {
+  viewBox: '${r(box.x1)} ${r(box.y1)} ${r(box.x2 - box.x1)} ${r(box.y2 - box.y1)}',
+  width: ${r(box.x2 - box.x1)},
+  height: ${r(box.y2 - box.y1)},
+  top: ${r(-box.y1)},
+  letters:
+    '${letters}',
+  euro: '${euro}',
+} as const;
+`;
+  writeSvg(file, source);
 }
 
 function writeSvg(file, image) {
@@ -198,5 +225,8 @@ writeWordmark('docs/marca/logotipo-blanco.svg', WHITE, GREEN);
 writeSvg('docs/marca/icono.svg', `${svg({ size: 1024, background: INK })}\n`);
 writeSvg('docs/marca/simbolo.svg', `${svg({ size: 140, mColor: INK, euroColor: GREEN_SYMBOL })}\n`);
 writeSvg('docs/marca/simbolo-blanco.svg', `${svg({ size: 140 })}\n`);
+
+// Logotipo dentro de la app (src/components/Logo.tsx)
+writeLogoModule('src/components/logoPaths.ts');
 
 console.warn('Listo.');
